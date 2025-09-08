@@ -46,7 +46,7 @@
         <!-- App Title and Description -->
         <div class="text-center mb-6">
             <h1 data-lang-key="appTitle" class="text-3xl md:text-4xl font-extrabold text-gray-800">TaskMato 🍅 – Flow & Productivity Timer</h1>
-            <p data-lang-key="appDescription" class="mt-2 text-gray-600">A simple yet powerful tool that combines the Pomodoro Technique with a task breakdown feature. Clearer focus, more productive days.</p>
+            <p data-lang-key="appDescription" class="mt-2 text-gray-600">A simple yet powerful tool that combines the Pomodoro Technique with a task breakdown feature. Track your daily progress and export your tasks as a text file. Clearer focus, more productive days.</p>
         </div>
 
         <!-- Dil Seçimi -->
@@ -61,9 +61,6 @@
             <div class="sidebar bg-white p-6 rounded-2xl shadow-lg w-full md:w-1/3 md:mr-6 mb-6 md:mb-0 border-t-8 border-indigo-500">
                 <div class="flex justify-between items-center mb-4">
                     <h2 data-lang-key="settingsTitle" class="text-2xl font-bold text-gray-800">Settings</h2>
-                    <button id="export-report-btn" data-lang-key-title="exportReportBtnTooltip" title="Export Daily Report" class="p-2 rounded-full hover:bg-gray-200 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                    </button>
                 </div>
                 <div id="total-sessions-display" class="text-center mb-6 p-3 bg-indigo-50 rounded-lg">
                     <span data-lang-key="totalSessionsText">Total Pomodoros Completed</span>: 
@@ -92,6 +89,13 @@
                         <span data-lang-key="sessionsLabel">Sessions before long break</span> (<span id="sessions-val">4</span>)
                     </label>
                     <input type="range" id="sessions-slider" min="2" max="10" value="4" class="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer">
+                </div>
+                <div class="mt-6 pt-4 border-t">
+                     <p data-lang-key="reportDescription" class="text-sm text-gray-600 mb-2 text-center">Download a summary of your daily progress, including completed Pomodoros and tasks.</p>
+                    <button id="export-report-btn" class="w-full flex items-center justify-center py-2 px-4 rounded-lg font-semibold text-indigo-600 bg-indigo-100 hover:bg-indigo-200 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <span data-lang-key="exportReportBtnTooltip">Export Daily Report</span>
+                    </button>
                 </div>
             </div>
             
@@ -136,9 +140,10 @@
                 <li data-lang-key="tip1">🎯 When it's hard to focus → Focus for 25 min + 5 min break</li>
                 <li data-lang-key="tip2">🚀 When you want to get more done → Focus for 50 min + 10 min break</li>
                 <li data-lang-key="tip3">🔄 After 4 Pomodoros (for 25 min sessions) → 15–20 min long break. The app suggests the session count for other durations in the settings.</li>
-                <li data-lang-key="tip4">📝 Break down big tasks → Small steps make progress easier (use this section of the app)</li>
+                <li data-lang-key="tip4">📝 Break down big tasks → Small steps make progress easier (use the To-Do List section)</li>
                 <li data-lang-key="tip5">🌿 No screens during breaks → Walk, stretch, breathe</li>
                 <li data-lang-key="tip6">🌙 End the day with energy → Finish the day with balance, not burnout</li>
+                <li data-lang-key="tip7">📊 Track your progress → Download your daily report from the settings panel to see your completed Pomodoros and tasks.</li>
             </ul>
         </div>
 
@@ -172,7 +177,7 @@
         const translations = {
             tr: {
                 appTitle: "TaskMato 🍅 – Akış & Üretkenlik Zamanlayıcısı",
-                appDescription: "Pomodoro tekniğini görev bölme özelliğiyle birleştiren basit ama güçlü bir araç. Daha net odak, daha verimli günler.",
+                appDescription: "Pomodoro tekniğini görev bölme özelliğiyle birleştiren basit ama güçlü bir araç. Günlük ilerlemenizi takip edin ve görevlerinizi metin dosyası olarak dışa aktarın. Daha net odak, daha verimli günler.",
                 settingsTitle: "Ayarlar",
                 workLabel: "Çalışma Süresi",
                 breakLabel: "Kısa Mola",
@@ -204,19 +209,21 @@
                 totalSessionsText: "Tamamlanan Toplam Pomodoro",
                 exportBtnTooltip: "Görevleri Dışa Aktar",
                 exportReportBtnTooltip: "Günlük Raporu Dışa Aktar",
+                reportDescription: "Tamamlanan Pomodoro'ları ve görevleri içeren günlük ilerleme özetinizi indirin.",
                 pomodoroIntro1: "Bazen odaklanmak zor geliyor… Ya da gün sonunda hiç mola vermeden kendimizi tüketmiş buluyoruz.",
                 pomodoroIntro2: "Pomodoro tekniği 🍅 sayesinde kısa odaklanma aralıkları ve düzenli molalarla hem verimliliğinizi artırabilir hem de günün sonunda enerjinizi koruyabilirsiniz.",
                 tipsTitle: "💡 Kullanım İpuçları",
                 tip1: "🎯 Zor odaklandığınızda → 25 dk odaklanın + 5 dk mola",
                 tip2: "🚀 Daha çok şey halletmek istediğinizde → 50 dk odaklanın + 10 dk mola",
                 tip3: "🔄 25 dk'lık seanslar için 4 Pomodoro sonrası → 15–20 dk uzun mola. Diğer süreler için önerilen seans sayısını ayarlarda görebilirsiniz.",
-                tip4: "📝 Büyük işleri bölün → Küçük adımlar daha kolay ilerletir (uygulamanın bu bölümünü kullanın)",
+                tip4: "📝 Büyük işleri bölün → Küçük adımlar daha kolay ilerletir (Yapılacaklar Listesi bölümünü kullanın)",
                 tip5: "🌿 Molalarda ekran yok → Yürüyün, esneyin, nefes alın",
-                tip6: "🌙 Günü enerjik bitirin → Tükenmişlik yerine dengeyle günü kapatın"
+                tip6: "🌙 Günü enerjik bitirin → Tükenmişlik yerine dengeyle günü kapatın",
+                tip7: "📊 İlerlemeni takip et → Tamamladığın Pomodoro'ları ve görevleri görmek için günlük raporunu ayarlar panelinden indir."
             },
             en: {
                 appTitle: "TaskMato 🍅 – Flow & Productivity Timer",
-                appDescription: "A simple yet powerful tool that combines the Pomodoro Technique with a task breakdown feature. Clearer focus, more productive days.",
+                appDescription: "A simple yet powerful tool that combines the Pomodoro Technique with a task breakdown feature. Track your daily progress and export your tasks as a text file. Clearer focus, more productive days.",
                 settingsTitle: "Settings",
                 workLabel: "Work Duration",
                 breakLabel: "Short Break",
@@ -248,19 +255,21 @@
                 totalSessionsText: "Total Pomodoros Completed",
                 exportBtnTooltip: "Export Tasks",
                 exportReportBtnTooltip: "Export Daily Report",
+                reportDescription: "Download a summary of your daily progress, including completed Pomodoros and tasks.",
                 pomodoroIntro1: "Sometimes it's hard to focus... Or we find ourselves exhausted at the end of the day without taking any breaks.",
                 pomodoroIntro2: "Thanks to the Pomodoro Technique 🍅, you can increase your productivity and conserve your energy by using short focus intervals and regular breaks.",
                 tipsTitle: "💡 Usage Tips",
                 tip1: "🎯 When it's hard to focus → Focus for 25 min + 5 min break",
                 tip2: "🚀 When you want to get more done → Focus for 50 min + 10 min break",
                 tip3: "🔄 After 4 Pomodoros (for 25 min sessions) → 15–20 min long break. The app suggests the session count for other durations in the settings.",
-                tip4: "📝 Break down big tasks → Small steps make progress easier (use this section of the app)",
+                tip4: "📝 Break down big tasks → Small steps make progress easier (use the To-Do List section)",
                 tip5: "🌿 No screens during breaks → Walk, stretch, breathe",
-                tip6: "🌙 End the day with energy → Finish the day with balance, not burnout"
+                tip6: "🌙 End the day with energy → Finish the day with balance, not burnout",
+                tip7: "📊 Track your progress → Download your daily report from the settings panel to see your completed Pomodoros and tasks."
             },
             de: {
                 appTitle: "TaskMato 🍅 – Flow & Produktivitäts-Timer",
-                appDescription: "Ein einfaches, aber leistungsstarkes Werkzeug, das die Pomodoro-Technik mit einer Funktion zur Aufgabenaufteilung kombiniert. Klarerer Fokus, produktivere Tage.",
+                appDescription: "Ein einfaches, aber leistungsstarkes Werkzeug, das die Pomodoro-Technik mit einer Funktion zur Aufgabenaufteilung kombiniert. Verfolgen Sie Ihren täglichen Fortschritt und exportieren Sie Ihre Aufgaben als Textdatei. Klarerer Fokus, produktivere Tage.",
                 settingsTitle: "Einstellungen",
                 workLabel: "Arbeitsdauer",
                 breakLabel: "Kurze Pause",
@@ -292,15 +301,17 @@
                 totalSessionsText: "Insgesamt abgeschlossene Pomodoros",
                 exportBtnTooltip: "Aufgaben exportieren",
                 exportReportBtnTooltip: "Tagesbericht exportieren",
+                reportDescription: "Laden Sie eine Zusammenfassung Ihres täglichen Fortschritts herunter, einschließlich abgeschlossener Pomodoros und Aufgaben.",
                 pomodoroIntro1: "Manchmal fällt es schwer, sich zu konzentrieren... Oder wir sind am Ende des Tages erschöpft, ohne Pausen gemacht zu haben.",
                 pomodoroIntro2: "Dank der Pomodoro-Technik 🍅 können Sie durch kurze Konzentrationsintervalle und regelmäßige Pausen sowohl Ihre Produktivität steigern als auch Ihre Energie für den restlichen Tag bewahren.",
                 tipsTitle: "💡 Anwendungstipps",
                 tip1: "🎯 Wenn die Konzentration schwerfällt → 25 Min. konzentrieren + 5 Min. Pause",
                 tip2: "🚀 Wenn Sie mehr erledigen wollen → 50 Min. konzentrieren + 10 Min. Pause",
                 tip3: "🔄 Nach 4 Pomodoros (für 25-Minuten-Sitzungen) → 15–20 Min. lange Pause. Die App schlägt die Sitzungsanzahl für andere Dauern in den Einstellungen vor.",
-                tip4: "📝 Große Aufgaben aufteilen → Kleine Schritte erleichtern den Fortschritt (nutzen Sie diesen Bereich der App)",
+                tip4: "📝 Große Aufgaben aufteilen → Kleine Schritte erleichtern den Fortschritt (nutzen Sie den To-Do-Listen-Bereich)",
                 tip5: "🌿 Keine Bildschirme in den Pausen → Spazieren gehen, dehnen, atmen",
-                tip6: "🌙 Beenden Sie den Tag voller Energie → Schließen Sie den Tag ausgeglichen statt ausgebrannt ab"
+                tip6: "🌙 Beenden Sie den Tag voller Energie → Schließen Sie den Tag ausgeglichen statt ausgebrannt ab",
+                tip7: "📊 Verfolgen Sie Ihren Fortschritt → Laden Sie Ihren Tagesbericht aus dem Einstellungsbereich herunter, um Ihre abgeschlossenen Pomodoros und Aufgaben zu sehen."
             }
         };
 
@@ -348,7 +359,7 @@
         let brokenDownTasks = [];
 
         // --- Gemini API ---
-        const apiKey = "YOUR_API_KEY"; 
+        const apiKey = ""; 
         const textApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
         const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
         let audioContext;
@@ -461,7 +472,7 @@
             document.querySelectorAll('[data-lang-key]').forEach(el => {
                 const key = el.dataset.langKey;
                 if(translations[lang][key]) {
-                   el.textContent = translations[lang][key];
+                   el.innerHTML = translations[lang][key];
                 }
             });
 
@@ -500,9 +511,13 @@
             } else {
                 newBreak = 15; newLongBreak = 30; newSessions = 2;
             }
-            breakMinutes = newBreak; breakSlider.value = newBreak; breakValSpan.textContent = newBreak;
-            longBreakMinutes = newLongBreak; longBreakSlider.value = newLongBreak; longBreakValSpan.textContent = newLongBreak;
-            sessionsBeforeLongBreak = newSessions; sessionsSlider.value = newSessions; sessionsValSpan.textContent = newSessions;
+            breakSlider.value = newBreak; breakValSpan.textContent = newBreak;
+            longBreakSlider.value = newLongBreak; longBreakValSpan.textContent = newLongBreak;
+            sessionsSlider.value = newSessions; sessionsValSpan.textContent = newSessions;
+            // Also update the state variables
+            breakMinutes = newBreak;
+            longBreakMinutes = newLongBreak;
+            sessionsBeforeLongBreak = newSessions;
         }
 
         taskForm.addEventListener('submit', async (e) => {
